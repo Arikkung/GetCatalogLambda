@@ -1,0 +1,22 @@
+{
+  "name": "get-catalog-lambda",
+  "version": "1.0.0",
+  "description": "AWS Lambda function for GET /catalog using TypeScript and Redis",
+  "main": "dist/handler/getCatalogHandler.js",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "npm run build && terraform apply -auto-approve",
+    "destroy": "terraform destroy -auto-approve",
+    "lint": "eslint . --ext .ts",
+    "prepare": "npm run build && terraform init"
+  },
+  "dependencies": {
+    "ioredis": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.119",
+    "@types/node": "^20.8.0",
+    "eslint": "^8.50.0",
+    "typescript": "^5.2.2"
+  }
+}
